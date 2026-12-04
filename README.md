@@ -2,6 +2,8 @@
 
 Aplicação web desenvolvida que consome dados reais do Minecraft para exibir, pesquisar, filtrar e favoritar itens e blocos do jogo com interface responsiva inspirada no site oficial.
 
+Arthur Batista Lazzari
+
 ## Funcionalidades
 - **Catálogo Dinâmico:** Consumo assíncrono (fetch + async/await) dos dados de itens da versão 1.20 via **PrismarineJS (minecraft-data)** e texturas oficiais via **Minecraft Assets**.
 - **Busca e Filtros:** Pesquisa em tempo real por nome ou ID, filtro por categoria de empilhamento (*Pack 1*, *Pack 16* e *Pack 64*) e ordenação alfabética (**A–Z** e **Z–A**).
