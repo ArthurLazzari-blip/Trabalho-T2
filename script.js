@@ -8,6 +8,7 @@ const itemsGrid = document.getElementById("items-grid");
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
+const searchHistoryList = document.getElementById("search-history");
 const categorySelect = document.getElementById("category-select");
 const sortSelect = document.getElementById("sort-select");
 const btnFavorites = document.getElementById("btn-favorites");
@@ -23,6 +24,36 @@ const ITEMS_PER_PAGE = 12;
 
 let favorites = JSON.parse(localStorage.getItem("minecraft_favorites")) || [];
 let showOnlyFavorites = false;
+
+let searchHistory = JSON.parse(localStorage.getItem("minecraft_search_history")) || [];
+
+//Atualiza as opções visuais do histórico na barra de busca
+function renderSearchHistory() {
+  searchHistoryList.innerHTML = "";
+  searchHistory.forEach((term) => {
+    const option = document.createElement("option");
+    option.value = term;
+    searchHistoryList.appendChild(option);
+  });
+}
+
+//Salva um novo "termo" no histórico (5 buscas)
+function saveSearchTerm(term) {
+  const cleanTerm = term.trim();
+  if (!cleanTerm) return;
+
+  //Remove duplicados (ignorando maiúsculas/minúsculas) e coloca a busca mais recente no topo
+  searchHistory = searchHistory.filter(
+    (item) => item.toLowerCase() !== cleanTerm.toLowerCase()
+  );
+  searchHistory.unshift(cleanTerm);
+  searchHistory = searchHistory.slice(0, 5);
+
+  localStorage.setItem("minecraft_search_history", JSON.stringify(searchHistory));
+  renderSearchHistory();
+}
+
+renderSearchHistory();
 
 //Alterna e salva o tema da dimensão
 function applyDimensionTheme(theme) {
@@ -182,6 +213,7 @@ function applyFiltersAndRender() {
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  saveSearchTerm(searchInput.value);
   currentPage = 1;
   applyFiltersAndRender();
 });
