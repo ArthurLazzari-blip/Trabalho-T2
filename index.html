@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- Nav -->
   <header class="header">
     <div class="container header-content">
       <a href="#" class="logo">
@@ -40,7 +39,6 @@
     </div>
   </header>
 
-  <!-- Banner-->
   <section class="start-banner" aria-label="Destaque">
     <img src="BANNER.jpg" alt="Banner Minecraft" class="banner-img">
     <div class="container banner-box">
@@ -53,11 +51,17 @@
 
   <main id="catalog" class="container">
     <h2 class="section-title">DESCUBRA OS ITENS DO JOGO</h2>
-    <!-- Barra busca e filtro -->
     <section class="controls" aria-label="Filtros e Pesquisa">
       <form id="search-form" class="search-bar">
         <label for="search-input" class="sr-only">Buscar item por nome</label>
-        <input type="search" id="search-input" placeholder="Pesquisar item (ex: Diamond, Sword, Apple)..." autocomplete="off">
+        <input 
+          type="search" 
+          id="search-input" 
+          list="search-history"
+          placeholder="Pesquisar item (ex: Diamond, Sword, Apple)..." 
+          autocomplete="off"
+        >
+        <datalist id="search-history"></datalist>
         <button type="submit" class="btn-green">BUSCAR</button>
       </form>
 
@@ -96,7 +100,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>PROJETO DE DESENVOLVIMENTO WEB I • DADOS VIA MINECRAFT API</p>
+      <p>PROJETO DE DESENVOLVIMENTO WEB I</p>
     </div>
   </footer>
 
