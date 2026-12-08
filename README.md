@@ -22,3 +22,6 @@ Leonardo Tomazini de Oliveira
 ## APIs e Fontes de Dados Utilizadas
 - **Dados dos Itens (JSON):** [PrismarineJS / minecraft-data](https://github.com/PrismarineJS/minecraft-data) — Base de dados estruturada do Minecraft (versão 1.18).
 - **Imagens e Renders 3D:** [Minecraft API (anish-shanbhag/minecraft-api)](https://github.com/anish-shanbhag/minecraft-api) — Assets de blocos e ícones de itens.
+
+## Vídeo Testando:
+https://github.com/user-attachments/assets/400cdc8f-074d-4ad2-bc7b-5ad6d4c39863
