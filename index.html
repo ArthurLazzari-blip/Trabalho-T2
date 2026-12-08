@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Wiki - Catálogo de Itens e Blocos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">
+        <img 
+          src="MINEWIKI.png" 
+          alt="Logo Minecraft" 
+          class="logo-img"
+        >
+      </a>
+      <nav class="main-nav" aria-label="Menu principal">
+        <div class="dimension-selector" role="radiogroup" aria-label="Tema da Dimensão">
+          <label class="dim-option">
+            <input type="radio" name="dimension" value="overworld" checked>
+            <span>Superfície</span>
+          </label>
+          <label class="dim-option">
+            <input type="radio" name="dimension" value="nether">
+            <span>Nether</span>
+          </label>
+          <label class="dim-option">
+            <input type="radio" name="dimension" value="end">
+            <span>End</span>
+          </label>
+        </div>
+        <button type="button" id="btn-random" class="btn-nav-random">
+          ITEM ALEATÓRIO
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner-->
+  <section class="start-banner" aria-label="Destaque">
+    <img src="BANNER.jpg" alt="Banner Minecraft" class="banner-img">
+    <div class="container banner-box">
+      <h2>
+        Explore blocos, ferramentas, armas e recursos do universo Minecraft. 
+        Pesquise propriedades e salve seus itens favoritos.
+      </h2>
+    </div>
+  </section>
+
+  <main id="catalog" class="container">
+    <h2 class="section-title">DESCUBRA OS ITENS DO JOGO</h2>
+    <!-- Barra busca e filtro -->
+    <section class="controls" aria-label="Filtros e Pesquisa">
+      <form id="search-form" class="search-bar">
+        <label for="search-input" class="sr-only">Buscar item por nome</label>
+        <input type="search" id="search-input" placeholder="Pesquisar item (ex: Diamond, Sword, Apple)..." autocomplete="off">
+        <button type="submit" class="btn-green">BUSCAR</button>
+      </form>
+
+      <div class="filter-group">
+        <label for="category-select" class="sr-only">Filtrar por categoria</label>
+        <select id="category-select">
+          <option value="all">Categoria: Todas</option>
+          <option value="unique">Equipamentos / Únicos (Pack 1)</option>
+          <option value="stack64">Blocos e Recursos (Pack 64)</option>
+          <option value="stack16">Itens Especiais (Pack 16)</option>
+        </select>
+        <label for="sort-select" class="sr-only">Ordenar por</label>
+        <select id="sort-select">
+          <option value="default">Ordenar: Padrão</option>
+          <option value="az">Nome (A - Z)</option>
+          <option value="za">Nome (Z - A)</option>
+        </select>
+        <button type="button" id="btn-favorites" class="btn-yellow">FAVORITOS</button>
+      </div>
+    </section>
+
+    <section aria-live="polite" class="status-container">
+      <p id="loading-msg" class="status-msg loading hidden">Carregando dados da API...</p>
+      <p id="error-msg" class="status-msg error hidden"></p>
+    </section>
+
+    <section id="items-grid" class="items-grid" aria-label="Resultados da busca">
+    </section>
+
+    <nav class="pagination" aria-label="Navegação de páginas">
+      <button id="btn-prev" class="btn-secondary" disabled>&lt; ANTERIOR</button>
+      <span id="page-info">PÁGINA 1</span>
+      <button id="btn-next" class="btn-secondary">PRÓXIMO &gt;</button>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>PROJETO DE DESENVOLVIMENTO WEB I • DADOS VIA MINECRAFT API</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
